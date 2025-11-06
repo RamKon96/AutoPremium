@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoPremium - Автосалон премиум-класса</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #e74c3c;
+            --accent: #3498db;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #27ae60;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+        
+        nav ul li a.active {
+            color: var(--secondary);
+        }
+        
+        nav ul li a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--secondary);
+        }
+        
+        .user-actions {
+            display: flex;
+            align-items: center;
+        }
+        
+        .btn {
+            padding: 0.5rem 1.2rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #c0392b;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid white;
+            color: white;
+            margin-right: 1rem;
+        }
+        
+        .btn-outline:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1494976388531-d1058494cdd8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+        
+        .btn-large {
+            padding: 0.8rem 2rem;
+            font-size: 1.1rem;
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 4rem 0;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .section-title p {
+            color: #777;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-card {
+            background-color: var(--light);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        
+        /* Catalog Section */
+        .catalog {
+            padding: 4rem 0;
+            background-color: #f5f5f5;
+        }
+        
+        .filter-section {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .filter-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .filter-group select, .filter-group input {
+            width: 100%;
+            padding: 0.7rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        .cars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .car-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .car-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .car-image {
+            height: 180px;
+            background-color: #eee;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .car-info {
+            padding: 1.5rem;
+        }
+        
+        .car-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+        
+        .car-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+        
+        .car-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            color: #666;
+        }
+        
+        .car-detail {
+            display: flex;
+            align-items: center;
+        }
+        
+        .car-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .btn-block {
+            display: block;
+            width: 100%;
+            text-align: center;
+        }
+        
+        /* Test Drive Section */
+        .test-drive {
+            padding: 4rem 0;
+            background-color: white;
+        }
+        
+        .test-drive-content {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+        
+        .test-drive-image {
+            flex: 1;
+            height: 400px;
+            background-color: #eee;
+            border-radius: 8px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .test-drive-form {
+            flex: 1;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 0.7rem;
+        }
+        
+        .footer-column ul li a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            padding: 2rem;
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #777;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 0.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .test-drive-content {
+                flex-direction: column;
+            }
+            
+            .test-drive-image {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">Auto<span>Premium</span></a>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="active">Главная</a></li>
+                        <li><a href="#catalog">Каталог</a></li>
+                        <li><a href="#test-drive">Тест-драйв</a></li>
+                        <li><a href="#support">Поддержка</a></li>
+                    </ul>
+                </nav>
+                <div class="user-actions">
+                    <button class="btn btn-outline">Войти</button>
+                    <button class="btn btn-primary">Регистрация</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Найдите свой идеальный автомобиль</h1>
+            <p>Широкий выбор новых и подержанных автомобилей премиум-класса с гарантией качества и лучшими условиями покупки</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary btn-large">Каталог автомобилей</button>
+                <button class="btn btn-outline btn-large">Подбор по параметрам</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Почему выбирают нас</h2>
+                <p>Мы предлагаем лучшие условия покупки и обслуживания автомобилей</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🚗</div>
+                    <h3>Широкий выбор</h3>
+                    <p>Более 500 автомобилей в наличии от эконом до премиум-класса</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Гарантия качества</h3>
+                    <p>Все автомобили проходят тщательную проверку перед продажей</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>Выгодные условия</h3>
+                    <p>Кредитование, трейд-ин и другие выгодные программы покупки</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔧</div>
+                    <h3>Сервисное обслуживание</h3>
+                    <p>Собственный сервисный центр и оригинальные запчасти</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section class="catalog" id="catalog">
+        <div class="container">
+            <div class="section-title">
+                <h2>Каталог автомобилей</h2>
+                <p>Подберите автомобиль по вашим предпочтениям</p>
+            </div>
+            
+            <div class="filter-section">
+                <div class="filter-row">
+                    <div class="filter-group">
+                        <label for="brand">Марка</label>
+                        <select id="brand">
+                            <option value="">Все марки</option>
+                            <option value="audi">Audi</option>
+                            <option value="bmw">BMW</option>
+                            <option value="mercedes">Mercedes-Benz</option>
+                            <option value="volvo">Volvo</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="model">Модель</label>
+                        <select id="model">
+                            <option value="">Все модели</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="year">Год выпуска</label>
+                        <select id="year">
+                            <option value="">Любой год</option>
+                            <option value="2023">2023</option>
+                            <option value="2022">2022</option>
+                            <option value="2021">2021</option>
+                            <option value="2020">2020</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="filter-row">
+                    <div class="filter-group">
+                        <label for="price-min">Цена от</label>
+                        <input type="number" id="price-min" placeholder="Минимальная цена">
+                    </div>
+                    <div class="filter-group">
+                        <label for="price-max">Цена до</label>
+                        <input type="number" id="price-max" placeholder="Максимальная цена">
+                    </div>
+                    <div class="filter-group">
+                        <label for="fuel">Топливо</label>
+                        <select id="fuel">
+                            <option value="">Любое</option>
+                            <option value="petrol">Бензин</option>
+                            <option value="diesel">Дизель</option>
+                            <option value="hybrid">Гибрид</option>
+                            <option value="electric">Электро</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-block" id="apply-filters">Применить фильтры</button>
+            </div>
+            
+            <div class="cars-grid" id="cars-container">
+                <!-- Car cards will be generated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Test Drive Section -->
+    <section class="test-drive" id="test-drive">
+        <div class="container">
+            <div class="section-title">
+                <h2>Запись на тест-драйв</h2>
+                <p>Почувствуйте автомобиль в движении перед покупкой</p>
+            </div>
+            
+            <div class="test-drive-content">
+                <div class="test-drive-image" style="background-image: url('https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')"></div>
+                <div class="test-drive-form">
+                    <form id="test-drive-form">
+                        <div class="form-group">
+                            <label for="td-name">Ваше имя</label>
+                            <input type="text" id="td-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="td-phone">Телефон</label>
+                            <input type="tel" id="td-phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="td-email">Email</label>
+                            <input type="email" id="td-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="td-car">Интересующий автомобиль</label>
+                            <select id="td-car" required>
+                                <option value="">Выберите автомобиль</option>
+                                <option value="audi-a6">Audi A6</option>
+                                <option value="bmw-x5">BMW X5</option>
+                                <option value="mercedes-e">Mercedes-Benz E-Class</option>
+                                <option value="volvo-xc90">Volvo XC90</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="td-date">Предпочтительная дата</label>
+                            <input type="date" id="td-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="td-comment">Комментарий</label>
+                            <textarea id="td-comment" rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Записаться на тест-драйв</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="support">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>AutoPremium</h3>
+                    <ul>
+                        <li><a href="#">О компании</a></li>
+                        <li><a href="#">Новости</a></li>
+                        <li><a href="#">Вакансии</a></li>
+                        <li><a href="#">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Покупка автомобиля</h3>
+                    <ul>
+                        <li><a href="#">Каталог автомобилей</a></li>
+                        <li><a href="#">Акции и спецпредложения</a></li>
+                        <li><a href="#">Кредитование</a></li>
+                        <li><a href="#">Trade-in</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Сервис</h3>
+                    <ul>
+                        <li><a href="#">Запись на сервис</a></li>
+                        <li><a href="#">Запчасти и аксессуары</a></li>
+                        <li><a href="#">Техническое обслуживание</a></li>
+                        <li><a href="#">Гарантия</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Контакты</h3>
+                    <ul>
+                        <li>г. Пенза, ул. Автозаводская, 25</li>
+                        <li>+7 (495) 123-45-67</li>
+                        <li>info@autopremium.ru</li>
+                        <li>Ежедневно с 9:00 до 21:00</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 AutoPremium. Все права защищены.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Вход в личный кабинет</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Пароль</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Войти</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Mock data for cars
+        const carsData = [
+            {
+                id: 1,
+                brand: 'Audi',
+                model: 'A6',
+                year: 2022,
+                price: 4200000,
+                fuel: 'petrol',
+                transmission: 'automatic',
+                power: 245,
+                image: 'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80'
+            },
+            {
+                id: 2,
+                brand: 'BMW',
+                model: 'X5',
+                year: 2023,
+                price: 5800000,
+                fuel: 'diesel',
+                transmission: 'automatic',
+                power: 265,
+                image: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80'
+            },
+            {
+                id: 3,
+                brand: 'Mercedes-Benz',
+                model: 'E-Class',
+                year: 2021,
+                price: 3900000,
+                fuel: 'petrol',
+                transmission: 'automatic',
+                power: 299,
+                image: 'https://images.unsplash.com/photo-1563720223485-41b7d8332e96?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80'
+            },
+            {
+                id: 4,
+                brand: 'Volvo',
+                model: 'XC90',
+                year: 2022,
+                price: 4500000,
+                fuel: 'hybrid',
+                transmission: 'automatic',
+                power: 340,
+                image: 'https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80'
+            },
+            {
+                id: 5,
+                brand: 'Audi',
+                model: 'Q7',
+                year: 2023,
+                price: 5200000,
+                fuel: 'diesel',
+                transmission: 'automatic',
+                power: 286,
+                image: 'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80'
+            },
+            {
+                id: 6,
+                brand: 'BMW',
+                model: '5 Series',
+                year: 2022,
+                price: 4600000,
+                fuel: 'petrol',
+                transmission: 'automatic',
+                power: 249,
+                image: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80'
+            }
+        ];
+
+        // DOM elements
+        const carsContainer = document.getElementById('cars-container');
+        const applyFiltersBtn = document.getElementById('apply-filters');
+        const brandFilter = document.getElementById('brand');
+        const modelFilter = document.getElementById('model');
+        const yearFilter = document.getElementById('year');
+        const priceMinFilter = document.getElementById('price-min');
+        const priceMaxFilter = document.getElementById('price-max');
+        const fuelFilter = document.getElementById('fuel');
+        const loginModal = document.getElementById('login-modal');
+        const closeModal = document.querySelector('.close-modal');
+        const loginBtn = document.querySelector('.btn-outline');
+        const testDriveForm = document.getElementById('test-drive-form');
+        const loginForm = document.getElementById('login-form');
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            renderCars(carsData);
+            setupEventListeners();
+        });
+
+        // Render cars to the page
+        function renderCars(cars) {
+            carsContainer.innerHTML = '';
+            
+            if (cars.length === 0) {
+                carsContainer.innerHTML = '<p style="grid-column: 1/-1; text-align: center; padding: 2rem;">По вашему запросу автомобили не найдены</p>';
+                return;
+            }
+            
+            cars.forEach(car => {
+                const carCard = document.createElement('div');
+                carCard.className = 'car-card';
+                carCard.innerHTML = `
+                    <div class="car-image" style="background-image: url('${car.image}')"></div>
+                    <div class="car-info">
+                        <h3 class="car-title">${car.brand} ${car.model}</h3>
+                        <div class="car-price">${formatPrice(car.price)} ₽</div>
+                        <div class="car-details">
+                            <div class="car-detail">${car.year} год</div>
+                            <div class="car-detail">${car.transmission === 'automatic' ? 'Автомат' : 'Механика'}</div>
+                            <div class="car-detail">${car.power} л.с.</div>
+                        </div>
+                        <div class="car-actions">
+                            <button class="btn btn-primary" onclick="showTestDriveModal('${car.brand} ${car.model}')">Тест-драйв</button>
+                            <button class="btn btn-outline" onclick="showCarDetails(${car.id})">Подробнее</button>
+                        </div>
+                    </div>
+                `;
+                carsContainer.appendChild(carCard);
+            });
+        }
+
+        // Format price with spaces
+        function formatPrice(price) {
+            return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Filter application
+            applyFiltersBtn.addEventListener('click', applyFilters);
+            
+            // Login modal
+            loginBtn.addEventListener('click', () => {
+                loginModal.style.display = 'flex';
+            });
+            
+            closeModal.addEventListener('click', () => {
+                loginModal.style.display = 'none';
+            });
+            
+            window.addEventListener('click', (e) => {
+                if (e.target === loginModal) {
+                    loginModal.style.display = 'none';
+                }
+            });
+            
+            // Form submissions
+            testDriveForm.addEventListener('submit', handleTestDriveSubmit);
+            loginForm.addEventListener('submit', handleLoginSubmit);
+            
+            // Navigation smooth scrolling
+            document.querySelectorAll('nav a').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId.startsWith('#')) {
+                        const targetElement = document.querySelector(targetId);
+                        if (targetElement) {
+                            window.scrollTo({
+                                top: targetElement.offsetTop - 80,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+        }
+
+        // Apply filters to car list
+        function applyFilters() {
+            const brand = brandFilter.value;
+            const model = modelFilter.value;
+            const year = yearFilter.value;
+            const priceMin = priceMinFilter.value ? parseInt(priceMinFilter.value) : 0;
+            const priceMax = priceMaxFilter.value ? parseInt(priceMaxFilter.value) : Infinity;
+            const fuel = fuelFilter.value;
+            
+            const filteredCars = carsData.filter(car => {
+                return (
+                    (!brand || car.brand.toLowerCase() === brand) &&
+                    (!model || car.model.toLowerCase() === model) &&
+                    (!year || car.year.toString() === year) &&
+                    (car.price >= priceMin && car.price <= priceMax) &&
+                    (!fuel || car.fuel === fuel)
+                );
+            });
+            
+            renderCars(filteredCars);
+        }
+
+        // Handle test drive form submission
+        function handleTestDriveSubmit(e) {
+            e.preventDefault();
+            alert('Ваша заявка на тест-драйв успешно отправлена! Мы свяжемся с вами в ближайшее время.');
+            e.target.reset();
+        }
+
+        // Handle login form submission
+        function handleLoginSubmit(e) {
+            e.preventDefault();
+            alert('Вход выполнен успешно!');
+            loginModal.style.display = 'none';
+            e.target.reset();
+        }
+
+        // Show test drive modal with pre-selected car
+        function showTestDriveModal(carModel) {
+            document.getElementById('td-car').value = carModel.toLowerCase().replace(' ', '-');
+            window.scrollTo({
+                top: document.getElementById('test-drive').offsetTop - 80,
+                behavior: 'smooth'
+            });
+        }
+
+        // Show car details (placeholder)
+        function showCarDetails(carId) {
+            alert(`Подробная информация о автомобиле с ID: ${carId} (функциональность в разработке)`);
+        }
+    </script>
+</body>
+</html>
